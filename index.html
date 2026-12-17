@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوقي | مجتمعك وسوقك</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#17243a}
+header{background:#071b45;color:white;padding:20px}
+header h1{margin:0;color:#e5b43c;font-size:28px}
+header p{margin:7px 0 0}
+nav{display:flex;justify-content:space-around;background:white;padding:15px;position:sticky;top:0;box-shadow:0 2px 8px #ddd}
+nav a{text-decoration:none;color:#071b45;font-weight:bold;font-size:13px}
+.container{max-width:750px;margin:auto;padding:15px}
+.hero{background:linear-gradient(135deg,#071b45,#1265c7);color:white;padding:25px;border-radius:16px;margin-top:15px}
+.hero h2{font-size:25px}
+.hero p{line-height:1.8}
+.btn{background:#d5a32e;color:#071b45;border:0;padding:12px 20px;border-radius:9px;font-weight:bold;cursor:pointer}
+.section-title{margin:25px 0 12px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.category{background:white;padding:17px 5px;text-align:center;border-radius:12px;box-shadow:0 2px 7px #ddd}
+.card{background:white;border-radius:13px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #ddd}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0;font:inherit}
+textarea{min-height:90px}
+.post{border-bottom:1px solid #eee;padding:12px 0}
+.post img{max-width:100%;border-radius:10px}
+.actions{display:flex;gap:15px;margin-top:12px;color:#1265c7}
+footer{text-align:center;background:#071b45;color:white;padding:25px;margin-top:30px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>سوقي SOUQI</h1>
+<p>مجتمعك وسوقك في مكان واحد</p>
+</header>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#market">السوق</a>
+<a href="#communities">المجتمعات</a>
+<a href="#publish">انشر</a>
+<a href="#account">حسابي</a>
+</nav>
+<main class="container">
+<section id="home" class="hero">
+<h2>أهلاً بك في سوقي</h2>
+<p>اكتشف المنتجات، شارك أفكارك، أنشئ متجرك وتواصل مع مجتمعك.</p>
+<button class="btn" onclick="document.getElementById('publish').scrollIntoView()">ابدأ النشر</button>
+</section>
+
+<h3 class="section-title">تصفح الأقسام</h3>
+<section id="market" class="categories">
+<div class="category">📱<br>الإلكترونيات</div>
+<div class="category">👕<br>الملابس</div>
+<div class="category">🚗<br>السيارات</div>
+<div class="category">🏠<br>العقارات</div>
+<div class="category">🛋️<br>الأثاث</div>
+<div class="category">🍔<br>الأطعمة</div>
+</section>
+
+<section id="communities">
+<h3 class="section-title">مجتمعات سوقي</h3>
+<div class="card">
+<p>🚗 مجتمع السيارات</p>
+<p>📱 مجتمع الإلكترونيات</p>
+<p>💼 مجتمع المشاريع الصغيرة</p>
+<p>🏠 مجتمع العقارات</p>
+</div>
+</section>
+
+<section id="publish">
+<h3 class="section-title">أنشئ منشوراً</h3>
+<div class="card">
+<input id="username" placeholder="اسمك">
+<textarea id="content" placeholder="ماذا تريد أن تشارك؟"></textarea>
+<input id="photo" type="file" accept="image/*">
+<button class="btn" onclick="publishPost()">نشر المنشور</button>
+<p id="message"></p>
+</div>
+</section>
+
+<section>
+<h3 class="section-title">أحدث المنشورات</h3>
+<div id="posts" class="card">
+<p>مرحباً بك في سوقي! سيكون هنا محتوى المجتمع.</p>
+</div>
+</section>
+
+<section id="account">
+<h3 class="section-title">حسابي</h3>
+<div class="card">
+<p>أهلاً بك في مجتمع سوقي.</p>
+<p>قريباً: تسجيل الحسابات والملفات الشخصية.</p>
+</div>
+</section>
+</main>
+<footer>
+<h3>SOUQI | سوقي</h3>
+<p>مجتمعك وسوقك في مكان واحد</p>
+<p>© 2026 SOUQI</p>
+</footer>
+<script>
+function publishPost(){
+const name=document.getElementById('username').value.trim();
+const content=document.getElementById('content').value.trim();
+const photo=document.getElementById('photo').files[0];
+if(!name||!content){
+document.getElementById('message').textContent='اكتب اسمك ومحتوى المنشور أولاً';
+return;
+}
+const post=document.createElement('div');
+post.className='post';
+const author=document.createElement('strong');
+author.textContent=name;
+const text=document.createElement('p');
+text.textContent=content;
+post.append(author,text);
+if(photo){
+const img=document.createElement('img');
+img.src=URL.createObjectURL(photo);
+post.append(img);
+}
+const actions=document.createElement('div');
+actions.className='actions';
+actions.textContent='♡ إعجاب    💬 تعليق';
+post.append(actions);
+const posts=document.getElementById('posts');
+if(posts.querySelector('p')?.textContent.includes('مرحباً بك'))posts.innerHTML='';
+posts.prepend(post);
+document.getElementById('content').value='';
+document.getElementById('photo').value='';
+document.getElementById('message').textContent='تم نشر المنشور في هذه المعاينة';
+}
+</script>
+</body>
+</html>
